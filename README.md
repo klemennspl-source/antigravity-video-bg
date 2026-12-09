@@ -1,6 +1,6 @@
 # Google Antigravity Studio (v6)
 
-A modular UI customization, media background, particle effects, and productivity suite for the **Google Antigravity** desktop app (Antigravity 2.0) on Windows — built with clean vector SVG icons, persistent local configuration, and a safe backup/restore pipeline.
+A modular UI customization, media background, particle effects, and productivity suite for the **Google Antigravity** desktop app (Antigravity 2.0) on **Windows** and **macOS (experimental)** — built with clean vector SVG icons, persistent local configuration, and a safe backup/restore pipeline.
 
 ## Highlights
 
@@ -37,20 +37,23 @@ antigravity-video-bg/
 │       └── main.js            # Orchestrator, shortcuts, drag-and-drop & auto-pause
 ├── patch.js                   # Modular builder & ASAR patch injector
 ├── inject.ps1                 # Windows injector with SHA-256 update guard
-├── restore.ps1                # One-click restore from app.asar.bak
-└── install-shortcuts.ps1      # Creates Desktop shortcuts for Inject & Restore
+├── restore.ps1                # Windows one-click restore from app.asar.bak
+├── inject.sh                  # macOS injector (SHA-256 guard + ad-hoc codesign)
+├── restore.sh                 # macOS restore from app.asar.bak
+├── install-shortcuts.ps1      # Creates Windows Desktop shortcuts for Inject & Restore
+└── .gitattributes             # Enforces LF for .sh and CRLF for .ps1
 ```
 
 ---
 
 ## Requirements
 
-- **Windows** with **Google Antigravity** installed in `%LOCALAPPDATA%\Programs\antigravity`
+- **Windows** (`%LOCALAPPDATA%\Programs\antigravity`) or **macOS** (`/Applications/Antigravity.app`) with **Google Antigravity** installed
 - **Node.js** (v18+ recommended, with `npx` available for `@electron/asar`)
 
 ---
 
-## Quick Start
+## Quick Start (Windows)
 
 1. Clone the repository:
    ```bash
@@ -70,31 +73,46 @@ antigravity-video-bg/
 
 ---
 
+## Quick Start (macOS — Experimental)
+
+1. Clone the repository and make the shell scripts executable:
+   ```bash
+   git clone https://github.com/ki3pek/antigravity-video-bg.git
+   cd antigravity-video-bg
+   chmod +x inject.sh restore.sh
+   ```
+2. Run the injector (pass a custom `.app` path as argument 1 if Antigravity is not in `/Applications/Antigravity.app`):
+   ```bash
+   ./inject.sh
+   ```
+   > **Note (macOS Gatekeeper / Apple Silicon):** Modifying `app.asar` invalidates the original app signature, so `inject.sh` automatically runs `codesign --force --deep --sign -` to apply a local ad-hoc signature. If Antigravity resides in `/Applications` owned by root, run `sudo ./inject.sh` or re-sign manually. Also verify that your macOS build does not enforce `EnableEmbeddedAsarIntegrityValidation`.
+3. Click **`Studio`** in the bottom-right corner (or press **`Cmd + Shift + B`**).
+
+---
+
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
+| Shortcut (Windows / macOS) | Action |
 | :--- | :--- |
-| `Ctrl + Shift + B` | Open / close Studio window |
-| `Ctrl + Shift + V` | Toggle background media ON / OFF |
-| `Ctrl + Shift + E` | Toggle canvas effects ON / OFF |
-| `Ctrl + Shift + X` | Toggle Privacy / Stream Blur |
-| `Ctrl + Shift + Z` | Toggle Zen / Focus Mode |
-| `Ctrl + Shift + P` | Jump straight to Prompt Snippets (`Tools` tab) |
+| `Ctrl / Cmd + Shift + B` | Open / close Studio window |
+| `Ctrl / Cmd + Shift + V` | Toggle background media ON / OFF |
+| `Ctrl / Cmd + Shift + E` | Toggle canvas effects ON / OFF |
+| `Ctrl / Cmd + Shift + X` | Toggle Privacy / Stream Blur |
+| `Ctrl / Cmd + Shift + Z` | Toggle Zen / Focus Mode |
+| `Ctrl / Cmd + Shift + P` | Jump straight to Prompt Snippets (`Tools` tab) |
 
 ---
 
 ## Data Storage & Restoring
 
-All your settings, custom folders, favorites, snippets, and notes are stored locally in:
-- `%USERPROFILE%\.antigravity-studio\config.json`
-- `%USERPROFILE%\.antigravity-studio\snippets.json`
-- `%USERPROFILE%\.antigravity-studio\notes.md`
+All your settings, custom folders, favorites, snippets, and notes are stored locally in `~/.antigravity-studio/`:
+- `config.json`
+- `snippets.json`
+- `notes.md`
 
-To revert Google Antigravity to its untouched original state at any time, run:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\restore.ps1
-```
-(or double-click **Restore Antigravity Original** on your Desktop).
+To revert Google Antigravity to its untouched original state at any time:
+- **Windows:** `powershell -ExecutionPolicy Bypass -File .\restore.ps1` (or double-click **Restore Antigravity Original** on your Desktop)
+- **macOS:** `./restore.sh`
 
 ---
 

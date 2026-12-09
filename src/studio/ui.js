@@ -29,6 +29,7 @@
     let mediaSearch = "";
     let snippetSearch = "";
     let notesSaveTimer = null;
+    const modKey = /Mac/i.test(g.navigator?.platform || g.navigator?.userAgent || "") ? "Cmd" : "Ctrl";
 
     const makeSectionColorRow = (label, inputId, key) =>
       '<div class="agy-bg-row">' +
@@ -569,12 +570,12 @@
         dock.id = "agy-dock";
         dock.innerHTML =
           '<div id="agy-quick-bar">' +
-          '<button id="agy-qb-blur" class="agy-qb-btn" title="Privacy Blur (Ctrl+Shift+X)">' + STUDIO.icon("eyeOff", 13) + "</button>" +
-          '<button id="agy-qb-zen" class="agy-qb-btn" title="Zen Mode (Ctrl+Shift+Z)">' + STUDIO.icon("maximize", 13) + "</button>" +
+          '<button id="agy-qb-blur" class="agy-qb-btn" title="Privacy Blur (' + modKey + '+Shift+X)">' + STUDIO.icon("eyeOff", 13) + "</button>" +
+          '<button id="agy-qb-zen" class="agy-qb-btn" title="Zen Mode (' + modKey + '+Shift+Z)">' + STUDIO.icon("maximize", 13) + "</button>" +
           '<button id="agy-qb-lib" class="agy-qb-btn" title="Open Media Library">' + STUDIO.icon("grid", 13) + "</button>" +
-          '<button id="agy-qb-media" class="agy-qb-btn" title="Toggle Media (Ctrl+Shift+V)">' + STUDIO.icon("film", 13) + "</button>" +
+          '<button id="agy-qb-media" class="agy-qb-btn" title="Toggle Media (' + modKey + '+Shift+V)">' + STUDIO.icon("film", 13) + "</button>" +
           "</div>" +
-          '<button id="agy-bg-fab" title="Antigravity Studio (Ctrl+Shift+B)">' +
+          '<button id="agy-bg-fab" title="Antigravity Studio (' + modKey + '+Shift+B)">' +
           STUDIO.icon("sparkles", 14) +
           "<span>Studio</span></button>";
         doc.body.appendChild(dock);
@@ -674,7 +675,7 @@
           '<span>Antigravity Studio</span><span style="opacity:0.5;font-weight:500;">v6</span></span>' +
           '<div style="display:flex;align-items:center;gap:8px;">' +
           '<span id="agy-fps-badge" class="agy-fps-pill" style="display:none;">-- FPS</span>' +
-          '<span style="font-size:10px;opacity:0.55;">Ctrl+Shift+B</span>' +
+          '<span style="font-size:10px;opacity:0.55;">' + modKey + '+Shift+B</span>' +
           '<button id="agy-close-btn" class="agy-pill-btn">' + STUDIO.icon("x", 13) + "</button>" +
           "</div></div>" +
           '<div class="agy-tabs">' +
@@ -791,7 +792,7 @@
           '<span class="agy-card-title">' + STUDIO.icon("code", 12) + " Custom CSS & Studio Options</span>" +
           '<textarea id="agy-th-css" class="agy-textarea" placeholder="/* Optional custom CSS rules */"></textarea>' +
           '<button id="agy-th-css-apply" class="agy-bg-btn">' + STUDIO.icon("check", 12) + " Apply Custom CSS</button>" +
-          '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-ux-hidefab" type="checkbox" /> Hide Studio Dock (open with Ctrl+Shift+B)</label>' +
+          '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-ux-hidefab" type="checkbox" /> Hide Studio Dock (open with ' + modKey + '+Shift+B)</label>' +
           '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-ux-quickbar" type="checkbox" /> Show Quick Action Bar</label>' +
           '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-ux-autopause" type="checkbox" /> Auto-Pause when unfocused</label>' +
           "</div></div>" +
@@ -809,7 +810,7 @@
           // TAB 5: TOOLS (QoL)
           '<div id="agy-body-tools" class="agy-body" style="display:none;">' +
           '<div class="agy-card">' +
-          '<span class="agy-card-title">' + STUDIO.icon("messageSquare", 12) + " Prompt Snippets (Ctrl+Shift+P)</span>" +
+          '<span class="agy-card-title">' + STUDIO.icon("messageSquare", 12) + " Prompt Snippets (" + modKey + "+Shift+P)</span>" +
           '<input id="agy-snippet-search" class="agy-inp" placeholder="Search snippets..." />' +
           '<div id="agy-snippets-list"></div>' +
           '<input id="agy-snip-title" class="agy-inp" placeholder="New snippet title..." />' +
@@ -822,8 +823,8 @@
           "</div>" +
           '<div class="agy-card">' +
           '<span class="agy-card-title">' + STUDIO.icon("wrench", 12) + " Productivity & Chat Enhancements</span>" +
-          '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-blur" type="checkbox" /> Privacy / Stream Blur (Ctrl+Shift+X)</label>' +
-          '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-zen" type="checkbox" /> Zen / Focus Mode (Ctrl+Shift+Z)</label>' +
+          '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-blur" type="checkbox" /> Privacy / Stream Blur (' + modKey + '+Shift+X)</label>' +
+          '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-zen" type="checkbox" /> Zen / Focus Mode (' + modKey + '+Shift+Z)</label>' +
           '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-collapse" type="checkbox" /> Collapse Long Code Blocks</label>' +
           '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-wrap" type="checkbox" /> Force Code Word Wrap</label>' +
           '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input id="agy-qol-scroll" type="checkbox" /> Smart Scroll Top/Bottom Buttons</label>' +

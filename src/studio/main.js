@@ -384,9 +384,9 @@
     setMouse: (x, y, active) => { mouse = { x, y, active }; },
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (Ctrl+Shift on Windows/Linux, Cmd+Shift on macOS)
   g.addEventListener?.("keydown", (e) => {
-    if (!e.ctrlKey || !e.shiftKey) return;
+    if (!(e.ctrlKey || e.metaKey) || !e.shiftKey) return;
     const k = e.key?.toLowerCase();
     if (k === "b") {
       e.preventDefault();
